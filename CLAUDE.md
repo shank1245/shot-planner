@@ -13,6 +13,8 @@ A shot list for a shoot day, as one web page (`index.html`, vanilla JS, no build
 ## Shoot file (`shoots/<id>.json`)
 `shoots/` here is a checkout of the `data` branch (a git worktree). `git -C shoots pull` brings it up to date for Resolution and other local apps.
 
+Apps don't need the local folder: every shoot is public at `https://raw.githubusercontent.com/shank1245/shot-planner/data/<id>.json` (a few minutes behind at most), and the list of shoots is at `https://api.github.com/repos/shank1245/shot-planner/contents/?ref=data`.
+
 `{ id, title, date, script, notes, videos: [{ id, title, items: [{ id, part: true, text } | { id, kind: "cam" | "vo", text, done }] }] }`. `notes` is context for Resolution and other apps (not shown in the app). The list is a rough outline, never a cut list.
 
 ## Off limits
