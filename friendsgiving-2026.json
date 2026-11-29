@@ -1,0 +1,235 @@
+{
+  "id": "friendsgiving-2026",
+  "title": "Friendsgiving 2026",
+  "date": "2026-11-25",
+  "script": "“Welcome to our Friendsgiving! Every year we have a theme, because we're bored of regular Thanksgiving food. Last year it was Persian, the year before it was Thai, but this year it's Indian, and this is my Super Bowl.”",
+  "notes": "Three videos for Vidya, Indian-themed Friendsgiving. To camera plus voiceover.\n\nFlowers + tablescape: intro to camera, then locked-off time-lapse and close-ups of the arrangements being built, with voiceover over it. Shot in two parts: arrangements one day, the table the next. Any snag is said to camera as it happens. Ends on the finished tablescape with a voiceover sign-off. Reference idea: open on talking to camera, show the final result early, then go back through the process.\n\nChole: same shape as the flower video. Intro, then the recipe step by step, mostly overhead. Ingredients are already prepped in bowls. The chana has soaked 8 hours. Ends on the pot on the dinner table and people eating.\n\nFeast: guests arriving, each dish close, the meal.\n\nThe shot list is a rough outline, not a cut list. The edit is free to reorder, drop or combine shots.",
+  "videos": [
+    {
+      "id": "table",
+      "title": "Flowers + tablescape",
+      "items": [
+        {
+          "id": "i001",
+          "part": true,
+          "text": "Today: flower arrangements"
+        },
+        {
+          "id": "i002",
+          "kind": "cam",
+          "text": "Intro: “I love flowers and making arrangements. Let's make flowers for Friendsgiving!”",
+          "done": false
+        },
+        {
+          "id": "i003",
+          "kind": "cam",
+          "text": "“I wanted marigolds but couldn't find any, so we're pivoting. Here's what we have.”",
+          "done": false
+        },
+        {
+          "id": "i004",
+          "kind": "cam",
+          "text": "Vidya with the three vessels she's using today",
+          "done": false
+        },
+        {
+          "id": "i005",
+          "kind": "vo",
+          "text": "Flowers close, one by one",
+          "done": false
+        },
+        {
+          "id": "i006",
+          "kind": "vo",
+          "text": "Mechanics: cutting and shaping chicken wire into the vessels",
+          "done": false
+        },
+        {
+          "id": "i007",
+          "kind": "vo",
+          "text": "Locked-off time-lapse of each arrangement being built",
+          "done": false
+        },
+        {
+          "id": "i008",
+          "kind": "vo",
+          "text": "Close-ups: trimming stems, flowers going in",
+          "done": false
+        },
+        {
+          "id": "i009",
+          "kind": "cam",
+          "text": "Any snag, to camera as it happens (“these stems are too short, so we're pivoting”)",
+          "done": false
+        },
+        {
+          "id": "i00a",
+          "kind": "cam",
+          "text": "Optional: answer a question people often ask, while working",
+          "done": false
+        },
+        {
+          "id": "i00b",
+          "kind": "vo",
+          "text": "The three finished arrangements",
+          "done": false
+        },
+        {
+          "id": "i00c",
+          "part": true,
+          "text": "Tomorrow: the table"
+        },
+        {
+          "id": "i00d",
+          "kind": "vo",
+          "text": "Arrangements going onto the table",
+          "done": false
+        },
+        {
+          "id": "i00e",
+          "kind": "vo",
+          "text": "Finished tablescape, wide, slow push in",
+          "done": false
+        },
+        {
+          "id": "i00f",
+          "kind": "vo",
+          "text": "Record VO: “Here's how it all turned out… thanks for watching!”",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "chole",
+      "title": "My chole recipe",
+      "items": [
+        {
+          "id": "i00g",
+          "kind": "cam",
+          "text": "Intro: “Here's my recipe for chole, tweaked from the internet, for our Friendsgiving dinner.”",
+          "done": false
+        },
+        {
+          "id": "i00h",
+          "kind": "cam",
+          "text": "“This chana's already been soaking for 8 hours.” (shoot before the light goes)",
+          "done": false
+        },
+        {
+          "id": "i00i",
+          "kind": "vo",
+          "text": "Chopping onion, close",
+          "done": false
+        },
+        {
+          "id": "i00j",
+          "kind": "vo",
+          "text": "Chopping tomatoes, close",
+          "done": false
+        },
+        {
+          "id": "i00k",
+          "kind": "vo",
+          "text": "Prepped bowls overhead: onions, tomatoes, spice mix (black cardamom, black salt, tea bag, cinnamon stick)",
+          "done": false
+        },
+        {
+          "id": "i00l",
+          "kind": "vo",
+          "text": "Chana boiling with the tea bag",
+          "done": false
+        },
+        {
+          "id": "i00m",
+          "kind": "vo",
+          "text": "Overhead, each step: spices in the oil (get the sizzle), onions, tomatoes, chana in, simmering",
+          "done": false
+        },
+        {
+          "id": "i00n",
+          "kind": "cam",
+          "text": "A quick, funny line to camera here and there (optional)",
+          "done": false
+        },
+        {
+          "id": "i00o",
+          "kind": "vo",
+          "text": "Finished pot with steam, garnish going on",
+          "done": false
+        },
+        {
+          "id": "i00p",
+          "kind": "vo",
+          "text": "Final pot on the dinner table, overhead",
+          "done": false
+        },
+        {
+          "id": "i00q",
+          "kind": "cam",
+          "text": "People eating it, reactions (Casey)",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "feast",
+      "title": "Everyone's dishes + the feast",
+      "items": [
+        {
+          "id": "i00r",
+          "kind": "cam",
+          "text": "Opener: “Welcome to our Friendsgiving!” with guests behind",
+          "done": false
+        },
+        {
+          "id": "i00s",
+          "kind": "vo",
+          "text": "Guests arriving with their dishes",
+          "done": false
+        },
+        {
+          "id": "i00t",
+          "kind": "vo",
+          "text": "Each Indian dish, close, one by one (note dish + who made it)",
+          "done": false
+        },
+        {
+          "id": "i00u",
+          "kind": "cam",
+          "text": "Someone hands Vidya a slice of carrot halwa cake, reaction",
+          "done": false
+        },
+        {
+          "id": "i00v",
+          "kind": "vo",
+          "text": "Pani puri being filled and eaten",
+          "done": false
+        },
+        {
+          "id": "i00w",
+          "kind": "vo",
+          "text": "People serving up the chole",
+          "done": false
+        },
+        {
+          "id": "i00x",
+          "kind": "vo",
+          "text": "Everyone sitting down, plates being passed",
+          "done": false
+        },
+        {
+          "id": "i00y",
+          "kind": "vo",
+          "text": "Close-ups of people enjoying the meal, laughing",
+          "done": false
+        },
+        {
+          "id": "i00z",
+          "kind": "vo",
+          "text": "Full table, everyone eating, wide",
+          "done": false
+        }
+      ]
+    }
+  ]
+}
