@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shot Planner wireframes</title>
+<!--
+  Wireframe starter (make-app skill). Grayscale on purpose: it tests what each screen holds, not looks.
+  One <section class="screen"> per screen or state from docs/outline.md, each in the same fixed frame,
+  with numbered notes beside it. Give every screen and main control a data-fid "<screen>.<thing>" so
+  Shankar's press-c comments find their element again after edits.
+  In step 3 the app's screens keep these data-fid names, so comments on both read the same.
+-->
+<style>
+  :root { --paper:#fff; --ink:#1d1d1f; --mid:#6e6e73; --line:#d8d8dc; --fill:#ececee; --fill-2:#e2e2e6; --dark:#3a3a3c; --note:#fff7d6; --note-ink:#6b5a00; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f5f5f7; color: var(--ink); font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+  .jump { position: sticky; top: 0; z-index: 10; display: flex; gap: 6px; flex-wrap: wrap; padding: 10px 16px; background: rgba(245,245,247,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .jump a { color: inherit; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; background: var(--paper); }
+  .screen { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px; padding: 28px 16px; max-width: 1400px; margin: 0 auto; scroll-margin-top: 50px; }
+  .screen > h2 { grid-column: 1 / -1; margin: 0; font-size: 15px; }
+  .frame { height: 620px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--paper); display: grid; grid-template-columns: 200px minmax(0, 1fr); }
+  .side { background: var(--fill); padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; }
+  .side .place { padding: 7px 10px; border-radius: 8px; } .side .place.on { background: var(--paper); font-weight: 600; }
+  .page { padding: 18px 22px; display: flex; flex-direction: column; gap: 14px; overflow: auto; }
+  .head { display: flex; align-items: center; gap: 8px; } .head .t { font-size: 20px; font-weight: 650; } .spacer { flex: 1; }
+  .btn { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; background: var(--paper); white-space: nowrap; font: inherit; }
+  .btn.primary { background: var(--dark); border-color: var(--dark); color: #fff; font-weight: 600; }
+  .box { background: var(--fill); border-radius: 8px; min-height: 120px; display: flex; align-items: center; justify-content: center; color: var(--mid); }
+  .item { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; }
+  .n { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--note-ink); color: #fff; font-size: 10.5px; font-weight: 700; vertical-align: 1px; }
+  .notes { background: var(--note); color: var(--note-ink); border-radius: 12px; padding: 12px 14px; align-self: start; }
+  .notes ol { margin: 0; padding-left: 18px; } .notes li { margin: 4px 0; }
+  .notdrawn { max-width: 1400px; margin: 0 auto 40px; padding: 0 16px; color: var(--mid); }
+  @media (max-width: 900px) { .screen { grid-template-columns: 1fr; } .frame { grid-template-columns: 1fr; height: auto; min-height: 560px; } .side { flex-direction: row; overflow-x: auto; } }
+  /* phone frame: this app is used on phones */
+  .frame { display: block; width: 360px; max-width: 100%; height: 680px; justify-self: center; overflow: auto; }
+  .page { padding: 18px 16px; gap: 12px; }
+  .sub { color: var(--mid); margin-top: -8px; }
+  .lab { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--mid); }
+  .script { background: var(--fill); border-radius: 10px; padding: 10px 12px; }
+  .vh { display: flex; align-items: baseline; gap: 8px; margin-top: 8px; } .vh b { font-size: 15px; } .vh span:last-child { color: var(--mid); }
+  .list { border: 1px solid var(--line); border-radius: 10px; }
+  .row { display: flex; gap: 10px; align-items: flex-start; padding: 9px 10px; } .row + .row { border-top: 1px solid var(--line); }
+  .tick { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line); margin-top: 1px; }
+  .tick.on { background: var(--dark); border-color: var(--dark); }
+  .row.done .tx { color: var(--mid); text-decoration: line-through; }
+  .kind { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--mid); }
+  .part { padding: 9px 10px 3px; font-weight: 600; color: var(--mid); font-size: 12px; }
+  .grip { flex: none; color: var(--mid); letter-spacing: -2px; margin-top: 2px; } .x { flex: none; color: var(--mid); }
+  .field { border: 1px dashed var(--mid); border-radius: 6px; padding: 3px 6px; flex: 1; min-width: 0; }
+  .add { color: var(--mid); padding: 9px 10px; }
+  .sheet { margin-top: auto; border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: var(--paper); box-shadow: 0 -6px 24px rgba(0,0,0,.08); }
+  .dim { opacity: .35; }
+  @media (max-width: 900px) { .frame { min-height: 0; height: 680px; } }
+</style>
+</head>
+<body>
+<nav class="jump" data-fid="jump"><a href="#shoots">Shoots</a><a href="#shoots-empty">Shoots · empty</a><a href="#shoot">Shoot</a><a href="#shoot-edit">Shoot · editing</a><a href="#shoot-new">New shoot</a><a href="#key">Key</a></nav>
+
+<section class="screen" id="shoots" data-fid="shoots">
+  <h2>Shoots</h2>
+  <div class="frame"><main class="page">
+    <div class="head"><span class="t">Shoots</span><span class="spacer"></span><button class="btn primary" data-fid="shoots.new"><span class="n">1</span> New shoot</button></div>
+    <div class="item" data-fid="shoots.item"><div><b>Friendsgiving 2026</b><div style="color:var(--mid)">3 videos</div></div><span class="spacer"></span><span><span class="n">2</span> 14/34</span></div>
+    <div class="item"><div><b>Vidya Vox winter tour announcement, behind the scenes</b><div style="color:var(--mid)">1 video</div></div><span class="spacer"></span><span>0/9</span></div>
+    <div class="item"><div><b>Dosa batter</b><div style="color:var(--mid)">1 video</div></div><span class="spacer"></span><span><span class="n">3</span> ✓</span></div>
+  </main></div>
+  <div class="notes"><ol>
+    <li>The one main action (F3). It opens a blank shoot page, already in editing.</li>
+    <li>Newest first (F1). Shots ticked out of all shots.</li>
+    <li>A finished shoot shows a tick. No separate "done" list.</li>
+  </ol></div>
+</section>
+
+<section class="screen" id="shoots-empty" data-fid="shoots-empty">
+  <h2>Shoots · empty</h2>
+  <div class="frame"><main class="page">
+    <div class="head"><span class="t">Shoots</span><span class="spacer"></span><button class="btn primary" data-fid="shoots-empty.new">New shoot</button></div>
+    <div class="box">No shoots</div>
+  </main></div>
+  <div class="notes"><ol><li>Same page, first state.</li></ol></div>
+</section>
+
+<section class="screen" id="shoot" data-fid="shoot">
+  <h2>Shoot</h2>
+  <div class="frame"><main class="page">
+    <div class="head"><span data-fid="shoot.back">‹ Shoots</span><span class="spacer"></span><button class="btn" data-fid="shoot.edit"><span class="n">1</span> Edit</button></div>
+    <div class="t" style="font-size:22px;font-weight:650">Friendsgiving 2026</div>
+    <div class="lab">Voiceover</div>
+    <div class="script" data-fid="shoot.script"><span class="n">2</span> “Welcome to our Friendsgiving! Every year we have a theme… this year it's Indian, and this is my Super Bowl.”</div>
+    <div class="vh" data-fid="shoot.video"><b>Flowers + tablescape</b><span class="spacer"></span><span><span class="n">3</span> 2/14</span></div>
+    <div class="list">
+      <div class="part" data-fid="shoot.part">Today: flower arrangements</div>
+      <div data-fid="shoot.shot"><div class="row done"><span class="tick on"></span><div><div class="kind">Camera</div><div class="tx"><span class="n">4</span> Intro: “I love flowers and making arrangements. Let's make flowers for Friendsgiving!”</div></div></div></div>
+      <div class="row done"><span class="tick on"></span><div><div class="kind">Camera</div><div class="tx">Vidya with the three vessels she's using today</div></div></div><div class="row"><span class="tick"></span><div><div class="kind">B-roll</div><div class="tx">Flowers close, one by one</div></div></div><div class="row"><span class="tick"></span><div><div class="kind">B-roll</div><div class="tx">Mechanics: cutting and shaping chicken wire into the vessels</div></div></div>
+      <div class="part">Tomorrow: the table</div>
+      <div class="row"><span class="tick"></span><div><div class="kind">B-roll</div><div class="tx">Arrangements going onto the table</div></div></div>
+    </div>
+    <div class="vh"><b>My chole recipe</b><span class="spacer"></span><span>0/11</span></div>
+    <div class="list"><div class="row"><span class="tick"></span><div><div class="kind">Camera</div><div class="tx">Intro: “Here's my recipe for chole…”</div></div></div><div class="row"><span class="tick"></span><div><div class="kind">B-roll</div><div class="tx">Chopping onion, close</div></div></div></div>
+  </main></div>
+  <div class="notes"><ol>
+    <li>Switches this same page into editing (F3). The only other control here.</li>
+    <li>The voiceover script, if the shoot has one.</li>
+    <li>Ticked out of total, per video.</li>
+    <li>Tap a shot to tick it; tap again to untick (F2). The main action. Ticks reach other phones in about 15 seconds.</li>
+  </ol></div>
+</section>
+
+<section class="screen" id="shoot-edit" data-fid="shoot-edit">
+  <h2>Shoot · editing</h2>
+  <div class="frame"><main class="page">
+    <div class="head"><span class="spacer"></span><button class="btn primary" data-fid="shoot-edit.done"><span class="n">1</span> Done</button></div>
+    <div class="field t" style="font-size:22px;font-weight:650" data-fid="shoot-edit.title">Friendsgiving 2026</div>
+    <div class="lab">Voiceover</div>
+    <div class="field script" data-fid="shoot-edit.script">“Welcome to our Friendsgiving! Every year we have a theme…”</div>
+    <div class="vh" data-fid="shoot-edit.video"><span class="grip">⋮⋮</span><b class="field">Flowers + tablescape</b><span class="x">✕</span></div>
+    <div class="list">
+      <div class="row" data-fid="shoot-edit.part"><span class="grip">⋮⋮</span><b class="field">Today: flower arrangements</b><span class="x">✕</span></div>
+      <div data-fid="shoot-edit.shot"><div class="row"><span class="grip">⋮⋮</span><div style="flex:1;min-width:0"><span class="btn" style="padding:1px 8px;font-size:11px"><span class="n">2</span> Camera</span><div class="field" style="margin-top:4px">Intro: “I love flowers and making arrangements…”</div></div><span class="x">✕</span></div></div>
+      <div class="row"><span class="grip">⋮⋮</span><div style="flex:1;min-width:0"><span class="btn" style="padding:1px 8px;font-size:11px">B-roll</span><div class="field" style="margin-top:4px">Flowers close, one by one</div></div><span class="x">✕</span></div>
+      <div class="add" data-fid="shoot-edit.add"><span class="n">3</span> + Shot &nbsp;·&nbsp; + Part</div>
+    </div>
+    <div class="add" data-fid="shoot-edit.add-video">+ Video</div>
+    <div class="add" data-fid="shoot-edit.delete" style="margin-top:8px"><span class="n">4</span> Delete shoot</div>
+  </main></div>
+  <div class="notes"><ol>
+    <li>Saves and goes back to ticking. The main action in this state.</li>
+    <li>Every text is typed in place. Tap Camera / B-roll to switch it. Drag ⋮⋮ to reorder (also between videos), ✕ to remove (F3).</li>
+    <li>Adds to the end of this video.</li>
+    <li>Asks first. GitHub keeps the history, so Claude can bring one back.</li>
+  </ol></div>
+</section>
+
+<section class="screen" id="shoot-new" data-fid="shoot-new">
+  <h2>New shoot</h2>
+  <div class="frame"><main class="page">
+    <div class="head"><span class="spacer"></span><button class="btn primary" data-fid="shoot-new.done">Done</button></div>
+    <div class="field t" style="font-size:22px;font-weight:650;color:var(--mid)" data-fid="shoot-new.title">Shoot name</div>
+    <div class="lab">Voiceover</div>
+    <div class="field script" style="color:var(--mid)">Script (optional)</div>
+    <div class="vh"><span class="grip">⋮⋮</span><b class="field" style="color:var(--mid)">Video name</b><span class="x">✕</span></div>
+    <div class="list">
+      <div class="row"><span class="grip">⋮⋮</span><div style="flex:1;min-width:0"><span class="btn" style="padding:1px 8px;font-size:11px">B-roll</span><div class="field" style="margin-top:4px"><span style="color:var(--mid)">Shot</span></div></div><span class="x">✕</span></div>
+      <div class="add">+ Shot &nbsp;·&nbsp; + Part</div>
+    </div>
+    <div class="add">+ Video</div>
+  </main></div>
+  <div class="notes"><ol><li>The editing page, opened blank with one video and one shot. No form or wizard. Shoots made from a voice note arrive already filled in by Claude (F4).</li></ol></div>
+</section>
+
+<section class="screen" id="key" data-fid="key">
+  <h2>Key</h2>
+  <div class="frame"><main class="page">
+    <div class="dim"><div class="head"><span>‹ Shoots</span><span class="spacer"></span><button class="btn">Edit</button></div>
+    <div class="t" style="font-size:22px;font-weight:650;margin:12px 0">Friendsgiving 2026</div>
+    <div class="list"><div class="row"><span class="tick"></span><div><div class="kind">Camera</div><div class="tx">Intro: “I love flowers…”</div></div></div><div class="row"><span class="tick"></span><div><div class="kind">B-roll</div><div class="tx">Flowers close, one by one</div></div></div></div></div>
+    <div class="sheet" data-fid="key.sheet">
+      <b>Key</b>
+      <div class="field" data-fid="key.field" style="color:var(--mid)"><span class="n">1</span> Paste key</div>
+      <button class="btn primary" data-fid="key.save">Save</button>
+    </div>
+  </main></div>
+  <div class="notes"><ol><li>Shown once per phone, the first time it ticks or edits. Looking never needs it. You send Vidya the key once (a message is fine).</li></ol></div>
+</section>
+
+<p class="notdrawn"><b>Not drawn:</b> a shoot with no voiceover (the Voiceover block is left out) · a wrong key (the Key sheet comes back with "Wrong key") · no signal (ticks made offline are kept on the phone and sent when it's back) · printing (the browser's Print gives the Shoot page on one sheet, F6) · the shoot file itself, read by Resolution (F5, no screen).</p>
+</body>
+</html>
